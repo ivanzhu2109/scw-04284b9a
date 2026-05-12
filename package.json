@@ -1,0 +1,20 @@
+{
+  "name": "support-copilot-workbench",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:client": "vite build --config frontend/vite.config.js",
+    "build": "npm run build:client",
+    "start": "node server/src/app.js",
+    "dev": "node server/src/app.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.1.4",
+    "vite": "^5.4.14",
+    "vue": "^3.5.13"
+  }
+}

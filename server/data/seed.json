@@ -1,0 +1,222 @@
+{
+  "users": [
+    {
+      "id": "u-agent-1",
+      "username": "agent1",
+      "password": "agent123",
+      "displayName": "Avery Chen",
+      "role": "agent",
+      "team": "North"
+    },
+    {
+      "id": "u-agent-2",
+      "username": "agent2",
+      "password": "agent123",
+      "displayName": "Jordan Patel",
+      "role": "agent",
+      "team": "North"
+    },
+    {
+      "id": "u-supervisor",
+      "username": "supervisor",
+      "password": "super123",
+      "displayName": "Mina Alvarez",
+      "role": "supervisor",
+      "team": "North"
+    },
+    {
+      "id": "u-admin",
+      "username": "admin",
+      "password": "admin123",
+      "displayName": "Casey Morgan",
+      "role": "admin",
+      "team": "All"
+    }
+  ],
+  "tickets": [
+    {
+      "id": "T-1001",
+      "customerName": "Northwind Media",
+      "customerEmail": "ops@northwind.example",
+      "productName": "Billing Core",
+      "subject": "Invoice PDF missing after upgrade",
+      "body": "Customer says invoice PDF download returns an empty document after the latest upgrade.",
+      "priority": 5,
+      "status": "open",
+      "assignedTo": "u-agent-1",
+      "createdAt": "2026-05-13T01:10:00.000Z",
+      "version": 1,
+      "team": "North",
+      "tags": ["billing", "invoice", "pdf"],
+      "resolution": ""
+    },
+    {
+      "id": "T-1002",
+      "customerName": "Harbor Clinic",
+      "customerEmail": "it@harbor.example",
+      "productName": "Access Portal",
+      "subject": "SAML login loops back to sign-in page",
+      "body": "A few users get redirected back to the login page after entering SSO credentials.",
+      "priority": 4,
+      "status": "open",
+      "assignedTo": "u-agent-2",
+      "createdAt": "2026-05-12T16:20:00.000Z",
+      "version": 1,
+      "team": "North",
+      "tags": ["auth", "sso", "saml"],
+      "resolution": ""
+    },
+    {
+      "id": "T-1003",
+      "customerName": "Luma Retail",
+      "customerEmail": "help@luma.example",
+      "productName": "Sync Engine",
+      "subject": "Warehouse sync delayed by almost 30 minutes",
+      "body": "Agents need a fast answer for delayed inventory syncs and partial retries.",
+      "priority": 3,
+      "status": "pending",
+      "assignedTo": "u-agent-1",
+      "createdAt": "2026-05-12T14:05:00.000Z",
+      "version": 1,
+      "team": "North",
+      "tags": ["sync", "inventory", "delay"],
+      "resolution": ""
+    },
+    {
+      "id": "T-1004",
+      "customerName": "Redwood HR",
+      "customerEmail": "support@redwood.example",
+      "productName": "Seats",
+      "subject": "User cannot accept invitation after password reset",
+      "body": "The invite link is showing expired right after a reset request.",
+      "priority": 2,
+      "status": "resolved",
+      "assignedTo": "u-agent-2",
+      "createdAt": "2026-05-10T06:20:00.000Z",
+      "resolvedAt": "2026-05-10T08:25:00.000Z",
+      "version": 2,
+      "team": "North",
+      "tags": ["invite", "password", "reset"],
+      "resolution": "Resent the invitation after confirming the reset token had already been consumed."
+    },
+    {
+      "id": "T-1005",
+      "customerName": "Atlas Logistics",
+      "customerEmail": "dispatch@atlas.example",
+      "productName": "Reporting",
+      "subject": "Monthly report exports are timing out",
+      "body": "Long CSV exports fail after 120 seconds and need a workaround for large accounts.",
+      "priority": 5,
+      "status": "open",
+      "assignedTo": "u-agent-1",
+      "createdAt": "2026-05-13T03:40:00.000Z",
+      "version": 1,
+      "team": "North",
+      "tags": ["export", "csv", "timeout"],
+      "resolution": ""
+    },
+    {
+      "id": "T-1006",
+      "customerName": "Boreal Labs",
+      "customerEmail": "service@boreal.example",
+      "productName": "Notifications",
+      "subject": "Email alerts are going to spam",
+      "body": "The support team wants a reply explaining SPF and DKIM checks for delivery issues.",
+      "priority": 1,
+      "status": "open",
+      "assignedTo": "u-agent-2",
+      "createdAt": "2026-05-12T10:15:00.000Z",
+      "version": 1,
+      "team": "North",
+      "tags": ["email", "deliverability", "spam"],
+      "resolution": ""
+    }
+  ],
+  "articles": [
+    {
+      "id": "a-101",
+      "title": "Resetting invoice generation after a billing upgrade",
+      "body": "Rebuild the billing cache, reissue the invoice job, and confirm PDF templates are using the latest renderer.",
+      "tags": ["billing", "invoice", "pdf"],
+      "categoryPath": ["Billing", "Invoices", "PDF"],
+      "helpfulness": 0.76
+    },
+    {
+      "id": "a-102",
+      "title": "Troubleshooting SAML redirect loops",
+      "body": "Check assertion audience, replay cache settings, and confirm the relay state points to the correct callback URL.",
+      "tags": ["auth", "saml", "sso"],
+      "categoryPath": ["Access", "SSO", "SAML"],
+      "helpfulness": 0.82
+    },
+    {
+      "id": "a-103",
+      "title": "Handling delayed sync jobs in the queue worker",
+      "body": "Requeue the stuck sync batch, inspect downstream rate limits, and verify the warehouse connector token.",
+      "tags": ["sync", "queue", "inventory"],
+      "categoryPath": ["Integrations", "Sync", "Jobs"],
+      "helpfulness": 0.61
+    },
+    {
+      "id": "a-104",
+      "title": "Invitation links consumed by password resets",
+      "body": "If the token is already spent, resend a fresh invite and verify the account profile is not still locked.",
+      "tags": ["invite", "password", "reset"],
+      "categoryPath": ["Accounts", "Invites", "Access"],
+      "helpfulness": 0.71
+    },
+    {
+      "id": "a-105",
+      "title": "Long CSV exports timing out",
+      "body": "Break large exports into smaller chunks, confirm the background report worker is healthy, and extend the download window.",
+      "tags": ["export", "csv", "timeout"],
+      "categoryPath": ["Reporting", "Exports", "CSV"],
+      "helpfulness": 0.67
+    },
+    {
+      "id": "a-106",
+      "title": "Email deliverability basics for support",
+      "body": "Ask the customer to check SPF, DKIM, and DMARC alignment before escalating to the email provider.",
+      "tags": ["email", "deliverability", "spam"],
+      "categoryPath": ["Notifications", "Email", "Deliverability"],
+      "helpfulness": 0.79
+    }
+  ],
+  "templates": [
+    {
+      "id": "tpl-1",
+      "title": "Billing check",
+      "body": "Hi {{customer_name}}, I am reviewing the {{product_name}} billing flow for ticket {{ticket_id}} and will follow up shortly."
+    },
+    {
+      "id": "tpl-2",
+      "title": "Status update",
+      "body": "Hello {{customer_name}}, thanks for your patience. We are checking the {{product_name}} case linked to {{ticket_id}} now."
+    },
+    {
+      "id": "tpl-3",
+      "title": "Closure note",
+      "body": "Hi {{customer_name}}, the issue for {{product_name}} / {{ticket_id}} is resolved. Please let me know if anything still looks off."
+    }
+  ],
+  "auditLogs": [],
+  "sessions": {},
+  "snippets": {
+    "u-agent-1": [
+      {
+        "id": "snip-1",
+        "title": "Acknowledgement"
+      },
+      {
+        "id": "snip-2",
+        "title": "Need more details"
+      }
+    ],
+    "u-agent-2": [
+      {
+        "id": "snip-3",
+        "title": "Warm handoff"
+      }
+    ]
+  }
+}

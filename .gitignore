@@ -1,0 +1,5 @@
+node_modules
+server/data/state.json
+server/public
+frontend/dist
+*.log
